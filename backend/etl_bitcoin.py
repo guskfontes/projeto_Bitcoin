@@ -2,6 +2,9 @@ import requests
 import pandas as pd
 import sqlite3
 import datetime
+from pathlib import Path
+
+DB_PATH = Path(__file__).resolve().parents[1] / "data" / "investimentos.db"
 
 def extract_data():
     url = "https://api.coingecko.com/api/v3/coins/bitcoin/market_chart"
@@ -21,7 +24,7 @@ def transform_data(data):
     return df
 
 def load_data(df):
-    conn = sqlite3.connect('investimentos.db')
+    conn = sqlite3.connect(DB_PATH)
     df.to_sql('bitcoin_history', conn, if_exists='replace', index=False)
     conn.close()
     print("✅ Dados salvos com sucesso no banco de dados!")

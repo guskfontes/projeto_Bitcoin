@@ -1,7 +1,10 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware # <--- Import novo
 import sqlite3
+from pathlib import Path
 import pandas as pd
+
+DB_PATH = Path(__file__).resolve().parents[1] / "data" / "investimentos.db"
 
 app = FastAPI(
     title="API Bitcoin Tracker",
@@ -21,7 +24,7 @@ app.add_middleware(
 
 def get_data_from_db():
     try:
-        conn = sqlite3.connect('investimentos.db')
+        conn = sqlite3.connect(DB_PATH)
         query = "SELECT * FROM bitcoin_history ORDER BY date DESC"
         df = pd.read_sql(query, conn)
         conn.close()
